@@ -1,0 +1,113 @@
+{
+ "studies": [
+  {
+   "id": "default",
+   "name": "Shopping study",
+   "budget": 75,
+   "task": "Shop for one week of groceries for your household, as you normally would. When you're done, open your cart and check out.",
+   "conditions": [
+    {
+     "id": "a",
+     "label": "A",
+     "weight": 1,
+     "rules": [],
+     "items": {},
+     "ads": [
+      "weekly-specials",
+      "low-prices",
+      "great-service",
+      "deli-favorites",
+      "fresh-produce",
+      "dairy-aisle",
+      "bakery",
+      "butcher-counter",
+      "seafood-counter",
+      "frozen-favorites"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "B",
+     "weight": 1,
+     "rules": [],
+     "items": {
+      "pro01": {
+       "callout": "Sale",
+       "was": 6.99
+      },
+      "dai01": {
+       "callout": "Sale",
+       "was": 1.49
+      },
+      "pan01": {
+       "callout": "Sale",
+       "was": 2.49
+      },
+      "sna01": {
+       "callout": "Sale",
+       "was": 5.99
+      },
+      "bev01": {
+       "callout": "Sale",
+       "was": 3.99
+      },
+      "fro01": {
+       "callout": "Sale",
+       "was": 7.99
+      }
+     },
+     "ads": [
+      "weekly-specials",
+      "low-prices",
+      "great-service",
+      "deli-favorites",
+      "fresh-produce",
+      "dairy-aisle",
+      "bakery",
+      "butcher-counter",
+      "seafood-counter",
+      "frozen-favorites"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "weight": 1,
+     "rules": [],
+     "items": {
+      "pro01": {
+       "callout": "Best seller"
+      },
+      "dai01": {
+       "callout": "Best seller"
+      },
+      "pan01": {
+       "callout": "Best seller"
+      },
+      "sna01": {
+       "callout": "Best seller"
+      },
+      "bev01": {
+       "callout": "Best seller"
+      },
+      "fro01": {
+       "callout": "Best seller"
+      }
+     },
+     "ads": [
+      "weekly-specials",
+      "low-prices",
+      "great-service",
+      "deli-favorites",
+      "fresh-produce",
+      "dairy-aisle",
+      "bakery",
+      "butcher-counter",
+      "seafood-counter",
+      "frozen-favorites"
+     ]
+    }
+   ]
+  }
+ ]
+}

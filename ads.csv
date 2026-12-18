@@ -1,0 +1,11 @@
+id,image,placement,link,alt
+weekly-specials,ads/weekly-specials.jpg,home,,Shoppes Supermarket: weekly specials
+low-prices,ads/low-prices.jpg,home,,Shoppes Supermarket: low prices
+great-service,ads/great-service.jpg,home,,Shoppes Supermarket: great service
+deli-favorites,ads/deli-favorites.jpg,home,meat-seafood,Shoppes Supermarket: deli favorites
+fresh-produce,ads/fresh-produce.jpg,aisle:produce,produce,Shoppes Supermarket: fresh produce
+dairy-aisle,ads/dairy-aisle.jpg,aisle:dairy-eggs,dairy-eggs,Shoppes Supermarket: dairy aisle
+bakery,ads/bakery.jpg,aisle:bakery-bread,bakery-bread,Shoppes Supermarket: bakery
+butcher-counter,ads/butcher-counter.jpg,aisle:meat-seafood,meat-seafood,Shoppes Supermarket: butcher counter
+seafood-counter,ads/seafood-counter.jpg,sub:seafood,meat-seafood/seafood,Shoppes Supermarket: seafood counter
+frozen-favorites,ads/frozen-favorites.jpg,aisle:frozen,frozen,Shoppes Supermarket: frozen favorites
