@@ -482,9 +482,12 @@ function basketStr(){return Object.entries(S.cart).sort((a,b)=>(st(a[0]).add_seq
 /* compact per-product record: id:seen_secs:opens:open_secs:add_seq:adds:removes:final_qty, joined with | */
 function compact(){flushVis();return Object.entries(S.prod).map(([i,s])=>[i,s.seen_secs,s.opens,s.open_secs,s.add_seq??'',s.adds,s.removes,S.cart[i]||0].join(':')).join('|')}
 function fields(){
-  const o=S.order||{};let ev=JSON.stringify(S.log.map(e=>[e.t,e.type,e.id||e.ad||e.query||e.subcategory||'',e.qty??'']));
+  const o=S.order||{};const cl=v=>String(v??'').replace(/[^A-Za-z0-9 _.:,|;-]/g,'').replace(/[|;~]/g,' ');
+  let ev=S.log.map(e=>[e.t,e.type,e.id||e.ad||e.query||e.subcategory||'',e.qty??''].map(cl).join('~')).join(';');
   if(ev.length>18000)ev=ev.slice(0,18000);
-  return{shop_pid:S.pid,shop_study:S.study,shop_cond:S.cond,shop_assigned:S.how,shop_budget:S.budget,shop_total:o.total,shop_n_items:o.n,shop_focal_n:o.focal,shop_basket:o.basket,shop_add_order:o.add_order,shop_removed:o.removed,shop_viewed_not_bought:o.viewed_not_bought,shop_ad_clicks:o.ad_clicks,shop_subcats:o.subcats,shop_secs:o.secs,shop_products:compact(),shop_events:ev};
+  const safe=v=>String(v??'').replace(/[^A-Za-z0-9 _.:,|;~-]/g,'');
+  const r={shop_pid:S.pid,shop_study:S.study,shop_cond:S.cond,shop_assigned:S.how,shop_budget:S.budget,shop_total:o.total,shop_n_items:o.n,shop_focal_n:o.focal,shop_basket:o.basket,shop_add_order:o.add_order,shop_removed:o.removed,shop_viewed_not_bought:o.viewed_not_bought,shop_ad_clicks:o.ad_clicks,shop_subcats:o.subcats,shop_secs:o.secs,shop_products:compact(),shop_events:ev};
+  Object.keys(r).forEach(k=>r[k]=safe(r[k]));return r;
 }
 function retURL(){
   const r=params.get('ret');if(!r||!/^https:\/\//i.test(r)||!S.order)return'';
