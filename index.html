@@ -51,22 +51,27 @@ nav.aisles button[aria-current=true]{background:#fff;color:var(--blue)}
 </header>
 
 <style>
-.task{background:var(--soft);border-bottom:1px solid var(--line)}
-.task .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:12px 24px;align-items:center;padding-block:12px}
-.task p{margin:0;font-size:15px}
-.task strong{color:var(--blue2)}
-.meter{font-size:14px;color:var(--mute)}
+.meter{font-size:14px;color:var(--mute);margin-bottom:12px}
 .meter div{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
 .meter i{display:block;height:100%;width:0;background:var(--blue2);transition:width .3s}
 .meter.over i{background:var(--red)}.meter.over span{color:var(--red);font-weight:700}
-@media(max-width:700px){.task .wrap{grid-template-columns:minmax(0,1fr)}}
+#tripdlg{width:min(520px,calc(100% - 24px))}
+#tripdlg .tb{padding:28px 28px 24px}
+#tripdlg .eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}
+#tripdlg h2{margin:0 0 14px;font-size:26px;line-height:1.15}
+#tripdlg p{margin:0 0 12px;font-size:16px;line-height:1.5}
+#tripdlg .budget{display:flex;justify-content:space-between;align-items:baseline;background:var(--soft);border-radius:12px;padding:12px 16px;margin:16px 0 4px;font-size:16px}
+#tripdlg .budget b{font-size:22px;color:var(--blue)}
+#tripdlg .recap{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:4px 0 16px}
+#tripdlg .recap div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+#tripdlg .recap div:first-child{border-top:0}
+#tripdlg .recap dt{color:var(--mute);font-weight:600}#tripdlg .recap dd{margin:0}
+#tripdlg .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
+#tripdlg .acts button{min-height:46px;border-radius:999px;padding:10px 22px;font-weight:800;font-size:16px;border:0}
+#tripdlg .acts .back{background:var(--soft);color:var(--ink)}
+#tripdlg .acts .next{background:var(--yel);color:var(--ink)}
 </style>
-<section class="task" aria-label="Your shopping task">
-  <div class="wrap">
-    <p id="tasktext"><strong>Your task:</strong> Shop for one week of groceries for your household, as you normally would. When you're done, open your cart and check out.</p>
-    <div class="meter" id="meter"><span id="metertxt">$0.00 of $75.00 budget</span><div><i id="meterbar"></i></div></div>
-  </div>
-</section>
+<dialog id="tripdlg" aria-labelledby="triph"><div class="tb" id="tripbody"></div></dialog>
 
 <style>
 main{min-height:60vh}
@@ -144,7 +149,7 @@ h2{font-family:'Roboto Slab',Georgia,serif;font-weight:800;font-size:clamp(24px,
 .ci .amt{font-weight:700;text-align:end}
 .rm{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px 0;display:block;margin-left:auto}
 #cart .ft{padding:16px 20px;border-top:1px solid var(--line)}
-#cart .ft div{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:12px}
+#cart .ft>div:not(.meter){display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:12px}
 .go{width:100%;background:var(--yel);color:#151a24;border:0;border-radius:999px;font-weight:800;min-height:48px;font-size:17px}
 .go:disabled{opacity:.5;cursor:not-allowed}
 .scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:35;display:none}
@@ -154,7 +159,7 @@ h2{font-family:'Roboto Slab',Georgia,serif;font-weight:800;font-size:clamp(24px,
 <aside id="cart" aria-label="Cart" aria-hidden="true">
   <div class="hd"><h2>Your cart</h2><button class="x" id="cartx" aria-label="Close cart">×</button></div>
   <div id="citems"></div>
-  <div class="ft"><div><span>Subtotal</span><span id="csub">$0.00</span></div><button class="go" id="checkout">Check out</button></div>
+  <div class="ft"><div class="meter" id="meter" hidden><span id="metertxt"></span><div><i id="meterbar"></i></div></div><div><span>Subtotal</span><span id="csub">$0.00</span></div><button class="go" id="checkout">Check out</button></div>
 </aside>
 
 <style>
@@ -199,7 +204,9 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
       <div id="condlist"></div>
       <p id="srcnote"></p>
       <p>Prices, sale tags, callouts and signage for each condition are set in the <a href="admin.html" style="color:var(--yel)">researcher portal</a>.</p>
-      <label>Budget $ <input type="number" id="budget" min="0" step="5" value="75"></label>
+      <label>Budget $ <input type="number" id="budget" min="0" step="5" value="75"> <span style="opacity:.6">(0 = no budget)</span></label>
+      <label>Cart button shows <select id="cartmode" style="background:#1c2846;color:#fff;border:1px solid #33416a;border-radius:8px;padding:8px"><option value="count">Number of items</option><option value="count_total">Number of items and total</option></select></label>
+      <div class="btns"><button id="tripagain">Show the trip pop-up again</button></div>
       <label>Participant ID <input type="text" id="pid" value=""></label>
     </div>
     <div>
@@ -256,8 +263,9 @@ let S;
 function fresh(){
   let cond=params.get('cond')||location.hash.slice(1),how='param';
   if(!(STUDY.conditions||[]).some(c=>c.id===cond)){cond=SH.pickCondition(STUDY).id;how='random'}
-  const b=params.get('budget')??STUDY.budget??75;
-  return{study:STUDY.id,cond,how,pid:params.get('pid')||'',budget:+b||0,cart:{},prod:{},subs:{},seq:0,order:null,log:[],t0:Date.now(),view:{k:'home'},done:false};
+  const b=params.get('budget')??STUDY.budget??0;
+  const cm=params.get('cart')||STUDY.cart||'count_total';
+  return{study:STUDY.id,cond,how,pid:params.get('pid')||'',budget:+b||0,cartMode:cm==='count'?'count':'count_total',tripOk:false,cart:{},prod:{},subs:{},seq:0,order:null,log:[],t0:Date.now(),view:{k:'home'},done:false};
 }
 function log(type,d={}){S.log.push({t:+((Date.now()-S.t0)/1000).toFixed(2),type,view:S.view.k+(S.view.a?':'+S.view.a:'')+(S.view.s?'/'+S.view.s:''),...d});rpstats()}
 
@@ -404,7 +412,7 @@ const total=()=>Object.entries(S.cart).reduce((s,[i,q])=>s+of(BY[i]).price*q,0);
 const nItems=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
 function cartUI(){
   const t=total(),n=nItems();
-  $('ccount').textContent=n;$('ctotal').textContent=$$(t);$('csub').textContent=$$(t);
+  $('ccount').textContent=n;$('ctotal').textContent=$$(t);$('ctotal').hidden=S.cartMode==='count';$('cartbtn').setAttribute('aria-label',S.cartMode==='count'?`Open cart, ${n} items`:`Open cart, ${n} items, ${$$(t)}`);$('csub').textContent=$$(t);
   $('meter').hidden=!S.budget;
   $('metertxt').textContent=`${$$(t)} of ${$$(S.budget)} budget`;
   $('meterbar').style.width=Math.min(100,S.budget?t/S.budget*100:0)+'%';
@@ -515,27 +523,52 @@ function syncRP(){
   $('studysel').innerHTML=STUDIES.map(s=>`<option value="${esc(s.id)}"${s.id===STUDY.id?' selected':''}>${esc(s.name||s.id)}</option>`).join('');
   $('studyrow').hidden=STUDIES.length<2;
   $('condlist').innerHTML=(STUDY.conditions||[]).map(c=>{const n=P.filter(p=>SH.offer(p,c).changed).length;return`<label><input type="radio" name="cond" value="${esc(c.id)}"${c.id===S.cond?' checked':''}> ${esc(c.label||c.id)} <span style="opacity:.6">(${n} products changed)</span></label>`}).join('');
-  $('budget').value=S.budget;$('pid').value=S.pid;
+  $('budget').value=S.budget;$('pid').value=S.pid;$('cartmode').value=S.cartMode;
   $('srcnote').textContent=SRC==='db'?'Catalog and studies are coming from the team database (edit them in the portal).':'Catalog and studies are coming from the files beside this page (products.csv, ads.csv, study.json).';
   rpstats();
 }
 if(!(window.claude&&window.claude.use)&&params.get('panel')!=='1'){$('rptoggle').remove()}
 else $('rptoggle').onclick=()=>{const on=$('rp').classList.toggle('on');if(on){syncRP();$('rp').scrollIntoView({behavior:'smooth'})}};
 $('condlist').addEventListener('change',e=>{if(e.target.name!=='cond')return;S.cond=e.target.value;S.how='researcher';setCond(S.cond);log('condition_set',{cond:S.cond});render();syncRP()});
-$('studysel').onchange=()=>{STUDY=STUDIES.find(s=>s.id===$('studysel').value)||STUDY;S.study=STUDY.id;S.cond=STUDY.conditions[0].id;S.how='researcher';setCond(S.cond);taskText();log('study_set',{study:S.study});render();syncRP()};
+$('studysel').onchange=()=>{STUDY=STUDIES.find(s=>s.id===$('studysel').value)||STUDY;S.study=STUDY.id;S.cond=STUDY.conditions[0].id;S.how='researcher';setCond(S.cond);S.budget=+(params.get('budget')??STUDY.budget??0)||0;S.cartMode=(params.get('cart')||STUDY.cart)==='count'?'count':'count_total';log('study_set',{study:S.study});render();syncRP()};
 $('budget').oninput=()=>{S.budget=+$('budget').value||0;cartUI();rpstats()};
+$('cartmode').onchange=()=>{S.cartMode=$('cartmode').value;log('cart_mode_set',{mode:S.cartMode});cartUI()};
+$('tripagain').onclick=()=>{S.tripOk=false;trip(1)};
 $('pid').oninput=()=>{S.pid=$('pid').value};
 const say=t=>{$('rpmsg').textContent=t;setTimeout(()=>$('rpmsg').textContent='',2500)};
 async function copy(t,label){try{await navigator.clipboard.writeText(t);say(label+' copied')}catch{$('rplast').textContent=t;say('Copy blocked — select the text below instead')}}
 $('cplog').onclick=()=>copy(JSON.stringify({pid:S.pid,study:S.study,cond:S.cond,assigned:S.how,budget:S.budget,order:S.order,products:summary(),ads:(aflushAll(),S.ads||{}),subcategory_views:S.subs,events:S.log},null,1),'Event log');
 $('cpsum').onclick=()=>{const r=summary();if(!r.length)return say('No product activity yet');const k=Object.keys(r[0]);copy(SH.toCSV(['pid','study','cond',...k],r.map(o=>({pid:S.pid,study:S.study,cond:S.cond,...o}))),'Product summary')};
 $('cpbask').onclick=()=>copy(SH.toCSV(['pid','study','cond','id','brand','product','size','price','qty','callout'],Object.entries(S.cart).map(([i,q])=>{const p=BY[i],o=of(p);return{pid:S.pid,study:S.study,cond:S.cond,id:i,brand:p.brand,product:p.name,size:p.size,price:o.price,qty:q,callout:o.callout}})),'Basket');
-$('reset').onclick=()=>{const keep={cond:S.cond,how:S.how,budget:S.budget,study:S.study};S=fresh();Object.assign(S,keep);log('session_start',{study:S.study,cond:S.cond,assigned:S.how});render();syncRP();say('New session started')};
-function taskText(){if(STUDY.task)$('tasktext').innerHTML='<strong>Your task:</strong> '+esc(STUDY.task)}
+$('reset').onclick=()=>{const keep={cond:S.cond,how:S.how,budget:S.budget,study:S.study,cartMode:S.cartMode};S=fresh();Object.assign(S,keep);log('session_start',{study:S.study,cond:S.cond,assigned:S.how,cart_mode:S.cartMode});render();syncRP();say('New session started');trip(1)};
+const TASK0="Shop for one week of groceries for your household, as you normally would. When you're done, open your cart and check out.";
+function taskText(){}
+const purpose=()=>STUDY.task||TASK0;
+let tripT=0;
+function trip(step){
+  const d=$('tripdlg'),bud=S.budget?$$(S.budget):'';tripT=Date.now();
+  $('tripbody').innerHTML=step===1?`<p class="eyebrow">Your shopping trip</p><h2 id="triph">Welcome to Shoppes Supermarket</h2>
+    ${purpose().split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}
+    ${bud?`<div class="budget"><span>Your budget</span><b>${bud}</b></div>`:''}
+    <div class="acts"><button class="next" data-trip="next">Continue</button></div>`
+  :`<p class="eyebrow">Ready to shop?</p><h2 id="triph">Please confirm your trip</h2>
+    <dl class="recap"><div><dt>Trip</dt><dd>${esc(purpose())}</dd></div>${bud?`<div><dt>Budget</dt><dd>${bud}</dd></div>`:''}</dl>
+    ${/check ?out/i.test(purpose())?'':`<p>When you're finished, open your cart and check out.</p>`}
+    <div class="acts"><button class="back" data-trip="back">Go back</button><button class="next" data-trip="go">Start shopping</button></div>`;
+  if(!d.open)d.showModal();
+  d.querySelector('[data-trip]:last-child').focus();
+  log('trip_shown',{step});
+}
+$('tripdlg').addEventListener('cancel',e=>e.preventDefault());
+$('tripdlg').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(!b)return;const secs=+((Date.now()-tripT)/1000).toFixed(1),a=b.dataset.trip;
+  if(a==='next'){log('trip_continue',{secs});trip(2)}
+  else if(a==='back'){log('trip_back',{secs});trip(1)}
+  else{log('trip_confirmed',{secs,budget:S.budget});S.tripOk=true;$('tripdlg').close()}});
 
 function start(d){
-  if(d&&d.log&&d.study===STUDY.id&&STUDY.conditions.some(c=>c.id===d.cond)){S=d;setCond(S.cond)}else{S=fresh();setCond(S.cond);log('session_start',{study:S.study,cond:S.cond,assigned:S.how,pid:S.pid,source:SRC})}
+  if(d&&d.log&&d.study===STUDY.id&&STUDY.conditions.some(c=>c.id===d.cond)){S=d;setCond(S.cond)}else{S=fresh();setCond(S.cond);log('session_start',{study:S.study,cond:S.cond,assigned:S.how,pid:S.pid,source:SRC,cart_mode:S.cartMode})}
   taskText();render();
+  if(!S.tripOk)trip(1);
 }
 async function boot(){
   let data=null;
