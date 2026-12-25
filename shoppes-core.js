@@ -38,6 +38,10 @@ function normProduct(o,i){
   return p;
 }
 
+let PACK={};
+async function loadPack(base){try{const r=await fetch((base||'')+'img/pack.json');if(r.ok){const j=await r.json();if(j&&typeof j==='object')PACK=j}}catch(e){}}
+function imgSrc(s){return (s&&PACK[s])||s||''}
+
 async function loadFiles(base){
   base=base||'';
   const get=(f,opt)=>fetch(base+f,{cache:'no-cache'}).then(r=>{if(!r.ok){if(opt)return'';throw new Error(f+' '+r.status)}return r.text()}).catch(e=>{if(opt)return'';throw e});
@@ -67,7 +71,7 @@ async function loadDb(db,ms){
     return{source:'db',products,ads,studies,active:settings.activeStudy||(studies[0]&&studies[0].id)||'',settings};
   }catch(e){return null}
 }
-const AISLE_ORDER=['produce','dairy-eggs','bakery-bread','meat-seafood','pantry','snacks','beverages','frozen'];
+const AISLE_ORDER=['produce','dairy-eggs','bakery-bread','meat-seafood','pantry','snacks','beverages','frozen','household','personal-care','pet','baby'];
 function byId(a,b){const ka=AISLE_ORDER.indexOf(slug(a.aisle)),kb=AISLE_ORDER.indexOf(slug(b.aisle));return (ka<0?99:ka)-(kb<0?99:kb)||String(a.id).localeCompare(String(b.id),undefined,{numeric:true})}
 
 /* Price, was-price and callout a product shows under one condition. */
@@ -116,5 +120,5 @@ function pickCondition(study,rand){
   let x=(rand==null?Math.random():rand)*tot;for(const c of cs){x-=(num(c.weight)??1);if(x<0)return c}return cs[cs.length-1];
 }
 
-window.Shoppes={FIELDS,AD_FIELDS,parseCSV,toCSV,cell,slug,num,legacyStudy,normProduct,loadFiles,getDb,loadDb,offer,adsFor,pickCondition,ruleMatches,STORE_BRAND,byId,withTimeout,AISLE_ORDER};
+window.Shoppes={FIELDS,AD_FIELDS,parseCSV,toCSV,cell,slug,num,legacyStudy,normProduct,loadFiles,getDb,loadDb,offer,adsFor,pickCondition,ruleMatches,STORE_BRAND,byId,withTimeout,AISLE_ORDER,loadPack,imgSrc};
 })();

@@ -248,7 +248,7 @@ function setData(d){
     const sub=o.subcategory||'More '+o.aisle.toLowerCase(),sk=SH.slug(sub);
     if(!seen[key].subs.some(s=>s.key===sk))seen[key].subs.push({key:sk,name:sub});
     const store=SH.STORE_BRAND(o),brand=o.brand||'Shoppes';
-    const p={id:o.id,aisle:key,aisleName:o.aisle,sub:sk,subName:sub,brand,name:o.name,size:o.size,price:+o.price||0,desc:o.description,img:o.image,shape:o.shape,color:o.color,accent:o.accent,store,
+    const p={id:o.id,aisle:key,aisleName:o.aisle,sub:sk,subName:sub,brand,name:o.name,size:o.size,price:+o.price||0,desc:o.description,img:SH.imgSrc(o.image),shape:o.shape,color:o.color,accent:o.accent,store,
       c:store?(key==='produce'?'#3a7d2c':'#162447'):PAL[hash(brand)%PAL.length]};
     P.push(p);BY[p.id]=p;
   });
@@ -572,7 +572,7 @@ function start(d){
 }
 async function boot(){
   let data=null;
-  try{data=await SH.loadFiles()}catch(e){}
+  try{[data]=await Promise.all([SH.loadFiles(),SH.loadPack()])}catch(e){}
   if(params.get('src')!=='files'&&window.claude&&window.claude.use){
     $('main').innerHTML='<p class="empty">Loading the store…</p>';
     const db=await SH.getDb(4000);const dd=await SH.loadDb(db,6000);
